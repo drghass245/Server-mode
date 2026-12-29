@@ -1,0 +1,39 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build ServerMode.sln -c Release
+      - run: dotnet test tests/ServerMode.Core.Tests -c Release --no-build
+      - name: Start the app and draw the window
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path src/ServerMode/bin/Release/net48/ServerMode.exe
+          $process = Start-Process $exe -ArgumentList '--render-snapshots', "$env:RUNNER_TEMP\snapshots" -PassThru
+          $null = $process.Handle # keeps ExitCode readable
+          if (-not $process.WaitForExit(120000)) { $process.Kill(); throw 'The app did not finish' }
+          $count = @(Get-ChildItem "$env:RUNNER_TEMP\snapshots" -Filter *.png).Count
+          if ($process.ExitCode -ne 0 -or $count -eq 0) { throw "Exit code $($process.ExitCode), $count pictures" }
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = ([xml](Get-Content Directory.Build.props)).SelectSingleNode('//Version').InnerText
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag and version $version differ" }
+          $zip = "ServerMode-$env:GITHUB_REF_NAME.zip"
+          Compress-Archive -DestinationPath $zip -Path src/ServerMode/bin/Release/net48/ServerMode.exe, README.md, LICENSE
+          gh release create $env:GITHUB_REF_NAME $zip --title "Server Mode $env:GITHUB_REF_NAME" --notes "Unzip into its own folder and run ServerMode.exe."
+          if ($LASTEXITCODE -ne 0) { throw 'Release failed' }

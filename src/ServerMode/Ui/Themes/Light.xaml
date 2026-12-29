@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackground" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CardBorder" Color="#E5E5E5" />
+    <SolidColorBrush x:Key="Divider" Color="#EDEDED" />
+    <SolidColorBrush x:Key="TextPrimary" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#5D5D5D" />
+    <SolidColorBrush x:Key="Accent" Color="#0F7B0F" />
+    <SolidColorBrush x:Key="AccentForeground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#DFF6DD" />
+    <SolidColorBrush x:Key="SwitchOffBorder" Color="#8A8A8A" />
+    <SolidColorBrush x:Key="SwitchOffTrack" Color="#F7F7F7" />
+    <SolidColorBrush x:Key="SwitchOffThumb" Color="#5D5D5D" />
+    <SolidColorBrush x:Key="InfoBackground" Color="#EFF4F9" />
+    <SolidColorBrush x:Key="InfoForeground" Color="#005FB8" />
+    <SolidColorBrush x:Key="WarningBackground" Color="#FFF4CE" />
+    <SolidColorBrush x:Key="WarningForeground" Color="#9D5D00" />
+    <SolidColorBrush x:Key="ErrorBackground" Color="#FDE7E9" />
+    <SolidColorBrush x:Key="ErrorForeground" Color="#C42B1C" />
+    <SolidColorBrush x:Key="Danger" Color="#C42B1C" />
+    <SolidColorBrush x:Key="DangerForeground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SuccessForeground" Color="#0F7B0F" />
+    <SolidColorBrush x:Key="ButtonBackground" Color="#FBFBFB" />
+    <SolidColorBrush x:Key="ButtonHover" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="ButtonPressed" Color="#EDEDED" />
+    <SolidColorBrush x:Key="ButtonBorder" Color="#D6D6D6" />
+    <SolidColorBrush x:Key="FocusBorder" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="HoverOverlay" Color="#0A000000" />
+</ResourceDictionary>

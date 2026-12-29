@@ -1,0 +1,11 @@
+<Window x:Class="ServerMode.Ui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:ServerMode.Ui"
+        Title="Server Mode" Width="400" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="Manual" Icon="/Assets/app.ico"
+        Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource TextPrimary}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <ui:MainView x:Name="View" />
+    </ScrollViewer>
+</Window>

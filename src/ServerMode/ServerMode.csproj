@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The app: one portable exe. Core sources are compiled in directly, so there is no extra DLL to ship. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>ServerMode</RootNamespace>
+    <AssemblyName>ServerMode</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AssemblyTitle>Server Mode</AssemblyTitle>
+    <Description>Keeps this PC awake and reachable while plugged in, then restores every setting.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\ServerMode.Core\**\*.cs" Exclude="..\ServerMode.Core\obj\**;..\ServerMode.Core\bin\**" LinkBase="Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\*.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+</Project>
